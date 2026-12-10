@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { X, Github, RotateCcw } from 'lucide-react';
+import { ExternalLink, X, Github, RotateCcw } from 'lucide-react';
 import { ProjectItem } from '../data/portfolioData';
 import './ProjectModal.css';
 
@@ -372,7 +372,50 @@ const ConcertBookingSandbox: React.FC = () => {
   );
 };
 
+/* 5. SkillExtractor — Live Deployment Preview */
+const SkillExtractorSandbox: React.FC = () => {
+  const sampleSkills = [
+    { group: 'Frontend & UI', items: ['React.js', 'TypeScript', 'Tailwind CSS'] },
+    { group: '3D & Rendering', items: ['Three.js', 'WebGL Canvas'] },
+    { group: 'Tooling & Hosting', items: ['Vite', 'Vercel'] },
+  ];
+  const [activeGroup, setActiveGroup] = useState(0);
+
+  return (
+    <div className="sandbox-box">
+      <span className="sandbox-label">SkillExtractor Live Web Overview</span>
+      <div className="sandbox-controls">
+        {sampleSkills.map((g, idx) => (
+          <button
+            key={g.group}
+            type="button"
+            onClick={() => setActiveGroup(idx)}
+            className={`sandbox-mini-btn ${activeGroup === idx ? 'is-active' : ''}`}
+          >
+            {g.group}
+          </button>
+        ))}
+      </div>
+      <div className="sandbox-readout">
+        <div>Active Stack Group: {sampleSkills[activeGroup].group}</div>
+        <div className="text-cyan-400 mt-1">
+          Technologies: {sampleSkills[activeGroup].items.join(' · ')}
+        </div>
+        <div className="text-emerald-400 mt-2">
+          Live Deployment: https://skillextractor-two.vercel.app/
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
+  const [showRepoNotice, setShowRepoNotice] = useState(false);
+
+  useEffect(() => {
+    setShowRepoNotice(false);
+  }, [project?.id]);
+
   useEffect(() => {
     if (!project) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -424,6 +467,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             {project.id === 'graphics-editor-c' && <GraphicsEditorSandbox />}
             {project.id === 'digital-wallet' && <DigitalWalletSandbox />}
             {project.id === 'concert-booking' && <ConcertBookingSandbox />}
+            {project.id === 'skill-extractor' && <SkillExtractorSandbox />}
           </div>
 
           {/* System Architecture & Highlights */}
@@ -457,16 +501,43 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             </div>
 
             <div className="mt-5 flex flex-wrap gap-3">
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-cyber-ghost"
-              >
-                <Github size={15} aria-hidden="true" />
-                <span>View on GitHub</span>
-              </a>
+              {project.liveDemoUrl && (
+                <a
+                  href={project.liveDemoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-cyber-primary"
+                >
+                  <ExternalLink size={15} aria-hidden="true" />
+                  <span>Live Demo</span>
+                </a>
+              )}
+              {project.repoPlaceholder ? (
+                <button
+                  type="button"
+                  onClick={() => setShowRepoNotice((prev) => !prev)}
+                  className="btn-cyber-ghost"
+                >
+                  <Github size={15} aria-hidden="true" />
+                  <span>GitHub Repository</span>
+                </button>
+              ) : (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-cyber-ghost"
+                >
+                  <Github size={15} aria-hidden="true" />
+                  <span>View on GitHub</span>
+                </a>
+              )}
             </div>
+            {project.repoPlaceholder && showRepoNotice && (
+              <p className="font-mono-code text-xs text-purple-300 mt-3" role="status">
+                Repository URL placeholder — GitHub link will be updated once published.
+              </p>
+            )}
           </div>
         </div>
       </div>

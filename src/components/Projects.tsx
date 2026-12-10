@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Github, Layers } from 'lucide-react';
+import { ExternalLink, Github, Layers } from 'lucide-react';
 import { PROJECTS_DATA, ProjectItem } from '../data/portfolioData';
 import './Projects.css';
 
@@ -118,6 +118,58 @@ const ProjectArtwork: React.FC<{ id: ProjectItem['id'] }> = ({ id }) => {
     );
   }
 
+  if (id === 'skill-extractor') {
+    return (
+      <svg viewBox="0 0 360 200" className="project-artwork-svg" aria-hidden="true">
+        <rect x="14" y="14" width="332" height="172" rx="6" fill="#090D18" stroke="rgba(34,211,238,0.32)" />
+        {/* App Top Bar Preview */}
+        <rect x="26" y="24" width="308" height="22" rx="4" fill="rgba(15,23,42,0.9)" stroke="rgba(148,163,184,0.16)" />
+        <circle cx="38" cy="35" r="3" fill="#22D3EE" />
+        <text x="48" y="38.5" fill="#F8FAFC" fontSize="9.5" fontWeight="600" fontFamily="Space Grotesk">
+          SkillExtractor 3D
+        </text>
+        <rect x="256" y="28.5" width="68" height="13" rx="3" fill="rgba(16,185,129,0.18)" stroke="rgba(52,211,153,0.45)" />
+        <text x="266" y="38" fill="#34D399" fontSize="8" fontFamily="JetBrains Mono">
+          LIVE · VERCEL
+        </text>
+        {/* 3D Skill Node Constellation */}
+        <g stroke="rgba(34,211,238,0.42)" strokeWidth="1.2">
+          <line x1="128" y1="112" x2="82" y2="82" />
+          <line x1="128" y1="112" x2="76" y2="142" />
+          <line x1="128" y1="112" x2="182" y2="86" />
+          <line x1="128" y1="112" x2="178" y2="146" />
+          <line x1="182" y1="86" x2="178" y2="146" />
+        </g>
+        <circle cx="128" cy="112" r="28" fill="none" stroke="rgba(168,85,247,0.35)" strokeDasharray="3 3" />
+        <circle cx="128" cy="112" r="10" fill="rgba(139,92,246,0.35)" stroke="#A855F7" strokeWidth="1.6" />
+        <circle cx="82" cy="82" r="6" fill="rgba(6,182,212,0.3)" stroke="#22D3EE" strokeWidth="1.4" />
+        <circle cx="76" cy="142" r="5.5" fill="rgba(16,185,129,0.3)" stroke="#34D399" strokeWidth="1.4" />
+        <circle cx="182" cy="86" r="6.5" fill="rgba(6,182,212,0.3)" stroke="#22D3EE" strokeWidth="1.4" />
+        <circle cx="178" cy="146" r="5.5" fill="rgba(168,85,247,0.3)" stroke="#A855F7" strokeWidth="1.4" />
+        {/* Extracted Skill Panel Preview */}
+        <rect x="214" y="56" width="116" height="114" rx="4" fill="rgba(15,23,42,0.85)" stroke="rgba(6,182,212,0.24)" />
+        <text x="224" y="73" fill="#22D3EE" fontSize="8" fontFamily="JetBrains Mono">
+          EXTRACTED SKILLS
+        </text>
+        <rect x="224" y="83" width="84" height="12" rx="2" fill="rgba(6,182,212,0.16)" />
+        <text x="229" y="92" fill="#E2E8F0" fontSize="7.5" fontFamily="JetBrains Mono">
+          React.js · TypeScript
+        </text>
+        <rect x="224" y="102" width="76" height="12" rx="2" fill="rgba(139,92,246,0.18)" />
+        <text x="229" y="111" fill="#E2E8F0" fontSize="7.5" fontFamily="JetBrains Mono">
+          Three.js · WebGL
+        </text>
+        <rect x="224" y="121" width="90" height="12" rx="2" fill="rgba(16,185,129,0.16)" />
+        <text x="229" y="130" fill="#E2E8F0" fontSize="7.5" fontFamily="JetBrains Mono">
+          Tailwind CSS · Vite
+        </text>
+        <text x="224" y="156" fill="#94A3B8" fontSize="7.5" fontFamily="JetBrains Mono">
+          3D Graph Ready
+        </text>
+      </svg>
+    );
+  }
+
   return (
     <svg viewBox="0 0 360 200" className="project-artwork-svg" aria-hidden="true">
       <rect x="14" y="14" width="332" height="172" rx="6" fill="#090D18" stroke="rgba(6,182,212,0.28)" />
@@ -136,6 +188,7 @@ const ProjectArtwork: React.FC<{ id: ProjectItem['id'] }> = ({ id }) => {
 
 export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
   const [filter, setFilter] = useState<ProjectFilter>('all');
+  const [placeholderNoticeId, setPlaceholderNoticeId] = useState<string | null>(null);
 
   const filteredProjects =
     filter === 'all'
@@ -224,25 +277,58 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
                     </div>
 
                     <div className="project-actions-row">
-                      <button
-                        type="button"
-                        onClick={() => onSelectProject(project)}
-                        className="project-demo-trigger"
-                      >
-                        <Layers size={15} aria-hidden="true" />
-                        <span>Interactive Demo &amp; Specs</span>
-                      </button>
+                      {project.liveDemoUrl ? (
+                        <a
+                          href={project.liveDemoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="project-live-demo-btn"
+                        >
+                          <ExternalLink size={15} aria-hidden="true" />
+                          <span>Live Demo</span>
+                        </a>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => onSelectProject(project)}
+                          className="project-demo-trigger"
+                        >
+                          <Layers size={15} aria-hidden="true" />
+                          <span>Interactive Demo &amp; Specs</span>
+                        </button>
+                      )}
 
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="project-repo-link"
-                      >
-                        <Github size={15} aria-hidden="true" />
-                        <span>Source Repository</span>
-                      </a>
+                      {project.repoPlaceholder ? (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setPlaceholderNoticeId((prev) =>
+                              prev === project.id ? null : project.id
+                            )
+                          }
+                          className="project-repo-placeholder-btn"
+                          title="GitHub repository URL placeholder — link will be added soon"
+                        >
+                          <Github size={15} aria-hidden="true" />
+                          <span>GitHub Repository</span>
+                        </button>
+                      ) : (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="project-repo-link"
+                        >
+                          <Github size={15} aria-hidden="true" />
+                          <span>Source Repository</span>
+                        </a>
+                      )}
                     </div>
+                    {project.repoPlaceholder && placeholderNoticeId === project.id && (
+                      <p className="project-repo-placeholder-note" role="status">
+                        Repository URL placeholder — GitHub link will be updated once published.
+                      </p>
+                    )}
                   </div>
                 </div>
               </article>

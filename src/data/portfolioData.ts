@@ -10,7 +10,12 @@ export interface SkillItem {
 }
 
 export interface ProjectItem {
-  id: 'satquery-ai' | 'graphics-editor-c' | 'digital-wallet' | 'concert-booking';
+  id:
+    | 'satquery-ai'
+    | 'graphics-editor-c'
+    | 'digital-wallet'
+    | 'concert-booking'
+    | 'skill-extractor';
   index: string;
   title: string;
   subtitle: string;
@@ -23,6 +28,8 @@ export interface ProjectItem {
   techStack: string[];
   metrics: { label: string; value: string }[];
   githubUrl: string;
+  liveDemoUrl?: string;
+  repoPlaceholder?: boolean;
 }
 
 export interface CertificationItem {
@@ -308,6 +315,33 @@ export const PROJECTS_DATA: ProjectItem[] = [
       { label: 'Responsiveness', value: 'Mobile + Desktop' },
     ],
     githubUrl: 'https://github.com/meghaangadi',
+  },
+  {
+    id: 'skill-extractor',
+    index: '05',
+    title: 'SkillExtractor',
+    subtitle: 'Interactive 3D Skill Extraction & Intelligence Web Application',
+    category: 'fullstack-web',
+    categoryLabel: 'Web & 3D Intelligence',
+    featured: false,
+    summary:
+      'SkillExtractor is a web-based project that I developed to demonstrate my technical learning and practical development skills. Explore the live application to see its functionality.',
+    architectureOverview:
+      'Built as a responsive single-page web application using React.js, TypeScript, and Vite, styled with Tailwind CSS and enhanced with Three.js WebGL visualizations for interactive skill mapping.',
+    highlights: [
+      'Interactive web interface for extracting and exploring structured technical skills',
+      '3D WebGL visual canvas powered by Three.js paired with smooth motion transitions',
+      'Responsive Tailwind CSS layout deployed live on Vercel for instant browser access',
+    ],
+    techStack: ['React.js', 'TypeScript', 'Three.js', 'Tailwind CSS', 'Vite'],
+    metrics: [
+      { label: 'Frontend', value: 'React + TS' },
+      { label: '3D Engine', value: 'Three.js / WebGL' },
+      { label: 'Hosting', value: 'Vercel Live' },
+    ],
+    githubUrl: '',
+    liveDemoUrl: 'https://skillextractor-two.vercel.app/',
+    repoPlaceholder: true,
   },
 ];
 

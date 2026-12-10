@@ -191,6 +191,65 @@
   color: var(--cyan-bright);
 }
 
+.project-live-demo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.52rem 1rem;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.28) 0%, rgba(6, 182, 212, 0.28) 100%);
+  border: 1px solid rgba(34, 211, 238, 0.52);
+  border-radius: var(--radius-default);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 160ms var(--ease-cyber),
+    border-color 160ms var(--ease-cyber),
+    box-shadow 160ms var(--ease-cyber),
+    transform 160ms var(--ease-cyber);
+}
+
+.project-live-demo-btn:hover {
+  border-color: var(--cyan-bright);
+  box-shadow: 0 0 18px -4px rgba(6, 182, 212, 0.42);
+  transform: translateY(-1px);
+}
+
+.project-repo-placeholder-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.85rem;
+  background: rgba(11, 15, 25, 0.72);
+  border: 1px dashed rgba(148, 163, 184, 0.35);
+  border-radius: var(--radius-default);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    color 150ms var(--ease-cyber),
+    border-color 150ms var(--ease-cyber),
+    background-color 150ms var(--ease-cyber);
+}
+
+.project-repo-placeholder-btn:hover {
+  color: var(--violet-soft);
+  border-color: rgba(168, 85, 247, 0.55);
+  background: rgba(139, 92, 246, 0.1);
+}
+
+.project-repo-placeholder-note {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--violet-soft);
+  margin: 0;
+}
+
 @media (max-width: 980px) {
   .projects-bento-grid {
     grid-template-columns: 1fr;
